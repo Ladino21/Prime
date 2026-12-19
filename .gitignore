@@ -1,0 +1,29 @@
+# Fichiers compilés
+__pycache__/
+*.py[cod]
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Distribution
+build/
+dist/
+*.egg-info/
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Documentation générée
+docs/_build/
+docs/build/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
