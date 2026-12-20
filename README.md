@@ -48,4 +48,4 @@ Ouvrir ensuite `docs/_build/html/index.html` dans un navigateur.
 
 ## Équipe
 
-Ladino, Yassine et Matteo.
+Nidal, Yassine et Matteo.
