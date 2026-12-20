@@ -19,3 +19,7 @@ class TransitionInterditeErreur(ErreurJournal):
 
 class EntreeIntrouvableErreur(ErreurJournal):
     """Levée lorsqu'aucune entrée ne correspond à l'identifiant demandé."""
+
+
+class HumeurInvalideErreur(ErreurJournal):
+    """Levée lorsqu'une humeur n'est pas un entier de 1 à 5."""
