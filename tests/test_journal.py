@@ -1,11 +1,13 @@
-"""Tests du journal principal et de la migration."""
+"""Tests du journal principal, de la migration et de l'index."""
 
 from datetime import date
 
 import pytest
 
+from prime.collection import Categorie
 from prime.entree import Signifiant
 from prime.exceptions import (
+    CollectionIntrouvableErreur,
     DateInvalideErreur,
     EntreeIntrouvableErreur,
     TransitionInterditeErreur,
@@ -143,3 +145,88 @@ def test_migrer_mois() -> None:
     copies = journal.migrer_mois(2026, 12)
     assert copies[0].date_log == date(2027, 1, 1)
     assert journal.taches_en_cours() == copies
+
+
+def test_journal_futur() -> None:
+    """Le journal futur part d'aujourd'hui par défaut."""
+    journal = Journal()
+    passee = Tache("Lire 10 pages", date_log=JOUR)
+    piano = Tache("Apprendre un morceau", date_log=date(2099, 1, 1))
+    journal.ajouter(passee)
+    journal.ajouter(piano)
+
+    assert journal.journal_futur().entrees == [piano]
+    assert journal.journal_futur(date(2000, 1, 1)).entrees == [passee, piano]
+
+
+def test_creer_et_trouver_collection() -> None:
+    """Une collection créée est retrouvée par son identifiant."""
+    journal = Journal()
+    lecture = journal.creer_collection("Lire", Categorie.APPRENTISSAGE)
+    assert journal.collections == [lecture]
+    assert journal.trouver_collection(lecture.identifiant) is lecture
+
+    journal.supprimer_collection(lecture.identifiant)
+    assert journal.collections == []
+    with pytest.raises(CollectionIntrouvableErreur):
+        journal.trouver_collection(lecture.identifiant)
+    with pytest.raises(CollectionIntrouvableErreur):
+        journal.supprimer_collection("inconnu")
+
+
+def test_ranger() -> None:
+    """Seule une entrée du journal peut être rangée."""
+    journal = Journal()
+    sport = journal.creer_collection("Courir un 10 km", Categorie.SANTE)
+    seance = Tache("Courir 20 minutes")
+    journal.ajouter(seance)
+    journal.ranger(seance.identifiant, sport.identifiant)
+    assert sport.entrees == [seance]
+
+    with pytest.raises(EntreeIntrouvableErreur):
+        journal.ranger("inconnu", sport.identifiant)
+    with pytest.raises(CollectionIntrouvableErreur):
+        journal.ranger(seance.identifiant, "inconnu")
+
+
+def test_supprimer_entree_rangee() -> None:
+    """Une entrée supprimée du journal quitte aussi ses collections."""
+    journal = Journal()
+    sport = journal.creer_collection("Courir un 10 km", Categorie.SANTE)
+    seance = Tache("Courir 20 minutes")
+    journal.ajouter(seance)
+    journal.ranger(seance.identifiant, sport.identifiant)
+    journal.supprimer(seance.identifiant)
+    assert sport.entrees == []
+
+
+def test_migration_et_collection() -> None:
+    """La copie d'une tâche migrée reste dans la même collection."""
+    journal = Journal()
+    sport = journal.creer_collection("Courir un 10 km", Categorie.SANTE)
+    seance = Tache("Courir 5 km", date_log=JOUR)
+    journal.ajouter(seance)
+    journal.ranger(seance.identifiant, sport.identifiant)
+
+    copie = journal.migrer(seance.identifiant, LENDEMAIN)
+    plus_tard = journal.planifier(copie.identifiant, date(2027, 1, 10))
+    assert sport.entrees == [seance, copie, plus_tard]
+
+    # Seule la dernière copie compte : elle est terminée, donc 100 %.
+    journal.terminer(plus_tard.identifiant)
+    assert sport.avancement() == 100
+
+
+def test_index() -> None:
+    """L'index classe les collections par catégorie, puis par nom."""
+    journal = Journal()
+    piano = journal.creer_collection("Piano", Categorie.APPRENTISSAGE)
+    anglais = journal.creer_collection("anglais", Categorie.APPRENTISSAGE)
+    course = journal.creer_collection("Courir un 10 km", Categorie.SANTE)
+
+    assert journal.index() == {
+        "santé": [course],
+        "apprentissage": [anglais, piano],
+        "travail": [],
+        "personnel": [],
+    }
