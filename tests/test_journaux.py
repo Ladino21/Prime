@@ -1,4 +1,4 @@
-"""Tests des journaux quotidien et mensuel."""
+"""Tests des journaux quotidien, mensuel et futur."""
 
 from datetime import date
 
@@ -6,7 +6,12 @@ import pytest
 
 from prime.evenement import Evenement
 from prime.exceptions import DateInvalideErreur
-from prime.journaux import JournalMensuel, JournalPeriode, JournalQuotidien
+from prime.journaux import (
+    JournalFutur,
+    JournalMensuel,
+    JournalPeriode,
+    JournalQuotidien,
+)
 from prime.note import Note
 from prime.tache import Tache
 
@@ -83,3 +88,48 @@ def test_periode_invalide() -> None:
     for mois in [0, 13, "décembre"]:
         with pytest.raises(DateInvalideErreur):
             JournalMensuel(2026, mois, [])
+
+
+def test_journal_futur() -> None:
+    """Le journal futur garde seulement les entrées à venir."""
+    passee = Tache("Lire 10 pages", date_log=JOUR)
+    piano = Evenement("Audition de piano", date(2027, 1, 15))
+    sport = Tache("Courir 20 minutes", date_log=LENDEMAIN)
+    journal = JournalFutur(JOUR, [piano, passee, sport])
+
+    assert journal.depuis == JOUR
+    assert journal.titre == "futur après le 20/12/2026"
+    assert journal.entrees == [sport, piano]
+
+
+def test_prochains_jours() -> None:
+    """Les 7 prochains jours ne contiennent pas les entrées plus lointaines."""
+    sport = Tache("Courir 20 minutes", date_log=LENDEMAIN)
+    lecture = Tache("Finir un livre", date_log=date(2026, 12, 27))
+    piano = Evenement("Audition de piano", date(2027, 1, 15))
+    journal = JournalFutur(JOUR, [sport, lecture, piano])
+
+    assert journal.prochains_jours() == [sport, lecture]
+    assert journal.prochains_jours(1) == [sport]
+    for nombre in [0, -3, "7", True]:
+        with pytest.raises(DateInvalideErreur):
+            journal.prochains_jours(nombre)
+
+
+def test_futur_par_mois() -> None:
+    """Les entrées à venir sont regroupées par mois."""
+    sport = Tache("Courir 20 minutes", date_log=LENDEMAIN)
+    piano = Evenement("Audition de piano", date(2027, 1, 15))
+    lecture = Tache("Lire un roman", date_log=date(2027, 1, 2))
+    journal = JournalFutur(JOUR, [sport, piano, lecture])
+
+    assert journal.par_mois() == {
+        "12/2026": [sport],
+        "01/2027": [lecture, piano],
+    }
+
+
+def test_futur_date_invalide() -> None:
+    """Le jour de départ doit être une date."""
+    with pytest.raises(DateInvalideErreur):
+        JournalFutur("2026-12-20", [])

@@ -1,7 +1,7 @@
-"""Journaux d'une journée et d'un mois."""
+"""Journaux d'une journée, d'un mois et du futur."""
 
 from abc import ABC, abstractmethod
-from datetime import date
+from datetime import date, timedelta
 
 from prime.entree import Entree, valider_date
 from prime.evenement import Evenement
@@ -114,3 +114,45 @@ class JournalMensuel(JournalPeriode):
                 jours[entree.date_log] = []
             jours[entree.date_log].append(entree)
         return jours
+
+
+class JournalFutur(JournalPeriode):
+    """Journal futur : les entrées prévues après un jour donné."""
+
+    def __init__(self, depuis: date, entrees: list[Entree]) -> None:
+        """Crée le journal des entrées notées après le jour indiqué."""
+        valider_date(depuis)
+        self._depuis = depuis
+        super().__init__(entrees)
+
+    @property
+    def depuis(self) -> date:
+        """Renvoie le jour à partir duquel commence le futur."""
+        return self._depuis
+
+    @property
+    def titre(self) -> str:
+        """Renvoie le titre, par exemple futur après le 21/12/2026."""
+        return "futur après le " + self._depuis.strftime("%d/%m/%Y")
+
+    def contient(self, entree: Entree) -> bool:
+        """Indique si l'entrée est notée après le jour de départ."""
+        return entree.date_log > self._depuis
+
+    def prochains_jours(self, nombre: int = 7) -> list[Entree]:
+        """Renvoie les entrées des prochains jours, 7 par défaut."""
+        # True est aussi un entier pour Python : on vérifie le type exact.
+        if type(nombre) is not int or nombre < 1:
+            raise DateInvalideErreur(f"Nombre de jours invalide : {nombre}")
+        dernier_jour = self._depuis + timedelta(days=nombre)
+        return [e for e in self._entrees if e.date_log <= dernier_jour]
+
+    def par_mois(self) -> dict[str, list[Entree]]:
+        """Regroupe les entrées par mois, par exemple sous 01/2027."""
+        mois: dict[str, list[Entree]] = {}
+        for entree in self._entrees:
+            cle = entree.date_log.strftime("%m/%Y")
+            if cle not in mois:
+                mois[cle] = []
+            mois[cle].append(entree)
+        return mois
