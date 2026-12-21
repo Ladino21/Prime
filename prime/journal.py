@@ -3,12 +3,14 @@
 import logging
 from datetime import date
 
+from prime.collection import Categorie, Collection
 from prime.entree import Entree, valider_date
 from prime.exceptions import (
+    CollectionIntrouvableErreur,
     EntreeIntrouvableErreur,
     TransitionInterditeErreur,
 )
-from prime.journaux import JournalMensuel, JournalQuotidien
+from prime.journaux import JournalFutur, JournalMensuel, JournalQuotidien
 from prime.tache import EtatTache, Tache
 
 logger = logging.getLogger(__name__)
@@ -21,6 +23,7 @@ class Journal:
         """Crée un journal vide."""
         # Le dictionnaire retrouve directement une entrée par identifiant.
         self._entrees: dict[str, Entree] = {}
+        self._collections: dict[str, Collection] = {}
 
     @property
     def entrees(self) -> list[Entree]:
@@ -44,6 +47,10 @@ class Journal:
         """Supprime une entrée."""
         entree = self.trouver(identifiant)
         del self._entrees[entree.identifiant]
+        # L'entrée disparaît aussi des collections qui la contenaient.
+        for collection in self._collections.values():
+            if collection.contient(identifiant):
+                collection.retirer(identifiant)
         logger.info("Entrée supprimée : %s", identifiant)
 
     def terminer(self, identifiant: str) -> None:
@@ -58,12 +65,14 @@ class Journal:
         """Migre une tâche et renvoie sa copie, ajoutée au journal."""
         copie = self._trouver_tache(identifiant).migrer(nouvelle_date)
         self.ajouter(copie)
+        self._suivre_copie(identifiant, copie)
         return copie
 
     def planifier(self, identifiant: str, nouvelle_date: date) -> Tache:
         """Planifie une tâche et renvoie sa copie, ajoutée au journal."""
         copie = self._trouver_tache(identifiant).planifier(nouvelle_date)
         self.ajouter(copie)
+        self._suivre_copie(identifiant, copie)
         return copie
 
     def taches_en_cours(self) -> list[Tache]:
@@ -84,6 +93,12 @@ class Journal:
         """Renvoie le journal d'un mois."""
         return JournalMensuel(annee, mois, self.entrees)
 
+    def journal_futur(self, depuis: date | None = None) -> JournalFutur:
+        """Renvoie le journal futur, à partir d'aujourd'hui par défaut."""
+        if depuis is None:
+            depuis = date.today()
+        return JournalFutur(depuis, self.entrees)
+
     def migrer_jour(self, jour: date, nouvelle_date: date) -> list[Tache]:
         """Migre les tâches à faire d'un jour et renvoie les copies."""
         valider_date(nouvelle_date)
@@ -98,6 +113,60 @@ class Journal:
         else:
             mois_suivant = date(annee, mois + 1, 1)
         return [self.migrer(t.identifiant, mois_suivant) for t in taches]
+
+    @property
+    def collections(self) -> list[Collection]:
+        """Renvoie toutes les collections, dans l'ordre de création."""
+        return list(self._collections.values())
+
+    def creer_collection(
+        self, nom: str, categorie: Categorie, description: str = ""
+    ) -> Collection:
+        """Crée une collection vide et la renvoie."""
+        collection = Collection(nom, categorie, description)
+        self._collections[collection.identifiant] = collection
+        logger.info("Collection créée : %s", collection.identifiant)
+        return collection
+
+    def trouver_collection(self, identifiant: str) -> Collection:
+        """Renvoie la collection qui a cet identifiant."""
+        if identifiant not in self._collections:
+            message = f"Aucune collection avec l'identifiant {identifiant}."
+            logger.error(message)
+            raise CollectionIntrouvableErreur(message)
+        return self._collections[identifiant]
+
+    def supprimer_collection(self, identifiant: str) -> None:
+        """Supprime une collection, sans supprimer ses entrées."""
+        self.trouver_collection(identifiant)
+        del self._collections[identifiant]
+        logger.info("Collection supprimée : %s", identifiant)
+
+    def ranger(self, id_entree: str, id_collection: str) -> None:
+        """Range une entrée du journal dans une collection."""
+        entree = self.trouver(id_entree)
+        self.trouver_collection(id_collection).ajouter(entree)
+
+    def index(self) -> dict[str, list[Collection]]:
+        """Renvoie l'index : les collections classées par catégorie.
+
+        Chaque catégorie apparaît, même sans collection, et les
+        collections sont triées par nom.
+        """
+        index: dict[str, list[Collection]] = {}
+        for categorie in Categorie:
+            index[categorie.value] = []
+        for collection in self._collections.values():
+            index[collection.categorie.value].append(collection)
+        for collections in index.values():
+            collections.sort(key=lambda collection: collection.nom.lower())
+        return index
+
+    def _suivre_copie(self, identifiant: str, copie: Tache) -> None:
+        """Range la copie d'une tâche dans les collections de l'originale."""
+        for collection in self._collections.values():
+            if collection.contient(identifiant):
+                collection.ajouter(copie)
 
     def _trouver_tache(self, identifiant: str) -> Tache:
         """Renvoie une tâche, ou lève une exception pour un autre type."""
