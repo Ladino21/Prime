@@ -9,6 +9,14 @@ class NomInvalideErreur(ErreurJournal):
     """Levée lorsque le nom d'une entrée est vide ou n'est pas un texte."""
 
 
+class CategorieInvalideErreur(ErreurJournal):
+    """Levée lorsqu'une collection reçoit une catégorie inconnue."""
+
+
+class CollectionIntrouvableErreur(ErreurJournal):
+    """Levée lorsqu'aucune collection ne correspond à l'identifiant."""
+
+
 class DateInvalideErreur(ErreurJournal):
     """Levée lorsqu'une date ou une heure est incorrecte."""
 
