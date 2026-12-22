@@ -10,3 +10,5 @@ des tâches, des événements et des notes.
 
    installation
    methode
+   guide
+   api
