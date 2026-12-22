@@ -69,6 +69,10 @@ class Collection:
         """Renvoie les entrées, dans l'ordre d'ajout."""
         return list(self._entrees.values())
 
+    def restaurer(self, identifiant: str) -> None:
+        """Remet l'identifiant d'origine d'une collection sauvegardée."""
+        self._identifiant = identifiant
+
     def ajouter(self, entree: Entree) -> None:
         """Range une entrée dans la collection."""
         self._entrees[entree.identifiant] = entree

@@ -17,6 +17,10 @@ class CollectionIntrouvableErreur(ErreurJournal):
     """Levée lorsqu'aucune collection ne correspond à l'identifiant."""
 
 
+class SauvegardeErreur(ErreurJournal):
+    """Levée lorsqu'une sauvegarde est impossible à écrire ou à relire."""
+
+
 class DateInvalideErreur(ErreurJournal):
     """Levée lorsqu'une date ou une heure est incorrecte."""
 
