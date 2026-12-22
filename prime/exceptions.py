@@ -35,3 +35,7 @@ class EntreeIntrouvableErreur(ErreurJournal):
 
 class HumeurInvalideErreur(ErreurJournal):
     """Levée lorsqu'une humeur n'est pas un entier de 1 à 5."""
+
+
+class RechercheInvalideErreur(ErreurJournal):
+    """Levée lorsqu'un critère de recherche est incorrect."""
