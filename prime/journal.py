@@ -124,9 +124,13 @@ class Journal:
     ) -> Collection:
         """Crée une collection vide et la renvoie."""
         collection = Collection(nom, categorie, description)
-        self._collections[collection.identifiant] = collection
-        logger.info("Collection créée : %s", collection.identifiant)
+        self.ajouter_collection(collection)
         return collection
+
+    def ajouter_collection(self, collection: Collection) -> None:
+        """Ajoute une collection qui existe déjà."""
+        self._collections[collection.identifiant] = collection
+        logger.info("Collection ajoutée : %s", collection.identifiant)
 
     def trouver_collection(self, identifiant: str) -> Collection:
         """Renvoie la collection qui a cet identifiant."""
