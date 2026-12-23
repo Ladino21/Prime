@@ -27,3 +27,7 @@ docs/build/
 .vscode/
 .idea/
 .DS_Store
+
+# Fichiers créés par exemple.py (données personnelles)
+donnees/
+exports/
