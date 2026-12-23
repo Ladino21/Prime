@@ -1,0 +1,33 @@
+2026-12-23 21:15:40,740 | INFO | prime.journal | Entrée ajoutée : d616fa50-252d-4fe7-abb2-9a55089b3401
+2026-12-23 21:15:40,740 | INFO | prime.journal | Entrée ajoutée : b56118ab-6e36-484f-9d7e-3ab35bc63527
+2026-12-23 21:15:40,741 | INFO | prime.journal | Entrée ajoutée : fa32133f-d089-49ea-a567-436f889afabf
+2026-12-23 21:15:40,741 | INFO | prime.journal | Entrée ajoutée : b29d97cf-510c-433a-b905-1a94147eff8d
+2026-12-23 21:15:40,741 | INFO | prime.journal | Entrée ajoutée : 34ed76cd-1fdb-4ab7-9572-3880c7eea557
+2026-12-23 21:15:40,741 | INFO | prime.journal | Entrée ajoutée : 85a4d19e-aa23-443b-9c17-f779d19f33e4
+2026-12-23 21:15:40,741 | INFO | prime.journal | Entrée ajoutée : 1d4be8c5-c495-4bae-984b-dc536d2930c0
+2026-12-23 21:15:40,741 | INFO | prime.journal | Collection ajoutée : 00e94b47-7e5c-4d53-9a73-f5047abfc6ac
+2026-12-23 21:15:40,741 | INFO | prime.collection | Entrée rangée dans « Courir un 10 km »
+2026-12-23 21:15:40,741 | INFO | prime.tache | Tâche d616fa50-252d-4fe7-abb2-9a55089b3401 : terminée
+2026-12-23 21:15:40,741 | INFO | prime.tache | Tâche fa32133f-d089-49ea-a567-436f889afabf : planifiée
+2026-12-23 21:15:40,741 | INFO | prime.journal | Entrée ajoutée : 45c7683c-86ec-4d94-9fc5-eecf86a1e5d8
+2026-12-23 21:15:40,741 | INFO | prime.tache | Tâche b29d97cf-510c-433a-b905-1a94147eff8d : abandonnée
+2026-12-23 21:15:40,741 | INFO | prime.tache | Tâche b56118ab-6e36-484f-9d7e-3ab35bc63527 : migrée
+2026-12-23 21:15:40,741 | INFO | prime.journal | Entrée ajoutée : 45e0eb05-2255-4d16-9980-1063ea4592ac
+2026-12-23 21:15:40,741 | INFO | prime.collection | Entrée rangée dans « Courir un 10 km »
+2026-12-23 21:15:40,742 | INFO | prime.stockage | Journal sauvegardé dans donnees/journal.json
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : d616fa50-252d-4fe7-abb2-9a55089b3401
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : b56118ab-6e36-484f-9d7e-3ab35bc63527
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : fa32133f-d089-49ea-a567-436f889afabf
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : b29d97cf-510c-433a-b905-1a94147eff8d
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : 34ed76cd-1fdb-4ab7-9572-3880c7eea557
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : 85a4d19e-aa23-443b-9c17-f779d19f33e4
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : 1d4be8c5-c495-4bae-984b-dc536d2930c0
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : 45c7683c-86ec-4d94-9fc5-eecf86a1e5d8
+2026-12-23 21:15:40,742 | INFO | prime.journal | Entrée ajoutée : 45e0eb05-2255-4d16-9980-1063ea4592ac
+2026-12-23 21:15:40,742 | INFO | prime.journal | Collection ajoutée : 00e94b47-7e5c-4d53-9a73-f5047abfc6ac
+2026-12-23 21:15:40,742 | INFO | prime.collection | Entrée rangée dans « Courir un 10 km »
+2026-12-23 21:15:40,742 | INFO | prime.collection | Entrée rangée dans « Courir un 10 km »
+2026-12-23 21:15:40,742 | INFO | prime.stockage | Journal chargé depuis donnees/journal.json
+2026-12-23 21:15:40,743 | INFO | prime.affichage | Journal exporté dans exports/decembre.md
+2026-12-23 21:15:40,743 | ERROR | prime.tache | Impossible de modifier une tâche terminée.
+2026-12-23 21:15:40,743 | ERROR | prime.journal | Aucune entrée avec l'identifiant identifiant-inconnu.
