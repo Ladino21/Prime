@@ -143,15 +143,20 @@ def sauvegarder(journal: Journal, chemin: Path) -> None:
     texte = json.dumps(
         journal_vers_dict(journal), ensure_ascii=False, indent=2
     )
-    chemin.parent.mkdir(parents=True, exist_ok=True)
-
     # On écrit d'abord dans un fichier temporaire : en cas de problème,
     # l'ancienne sauvegarde n'est pas abîmée.
     temporaire = chemin.with_name(chemin.name + ".tmp")
-    # 0o600 : seul le propriétaire peut lire le fichier (Linux et macOS).
-    temporaire.touch(mode=0o600)
-    temporaire.write_text(texte, encoding="utf-8")
-    temporaire.replace(chemin)
+    try:
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        # 0o600 : seul le propriétaire peut lire le fichier (Linux et macOS).
+        temporaire.touch(mode=0o600)
+        temporaire.write_text(texte, encoding="utf-8")
+        temporaire.replace(chemin)
+    except OSError as erreur:
+        # Dossier protégé, disque plein ou chemin incorrect.
+        message = f"Sauvegarde impossible : {chemin}"
+        logger.error(message)
+        raise SauvegardeErreur(message) from erreur
     logger.info("Journal sauvegardé dans %s", chemin)
 
 
