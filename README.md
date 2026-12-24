@@ -10,6 +10,7 @@
 - Migrer ou planifier les tâches non terminées.
 - Marquer une entrée comme priorité ou idée.
 - Regrouper des entrées dans des collections, classées dans un index.
+- Faire le bilan d'une période : taux de réussite, tâches migrées, humeur moyenne.
 - Rechercher par type, signifiant, période ou mot-clé.
 - Sauvegarder le journal en JSON et l'exporter en Markdown.
 
@@ -58,6 +59,14 @@ Journal 22/12/2026
 • Courir 20 minutes
 ```
 
+Un exemple plus complet est fourni. Il se lance depuis la racine du projet :
+
+```bash
+python exemple.py
+```
+
+Il écrit les logs dans `logs/`, la sauvegarde dans `donnees/` et l'export Markdown dans `exports/`.
+
 Le guide complet est dans `docs/guide.rst`.
 
 ## Vérifications
@@ -83,7 +92,8 @@ Ouvrir ensuite `docs/_build/html/index.html` dans un navigateur.
 - `prime/` : code de la bibliothèque
 - `tests/` : tests unitaires
 - `docs/` : documentation Sphinx
-- `logs/` : fichiers de logs, créés à l'exécution
+- `exemple.py` : exemple d'utilisation
+- `logs/` : `debug.log` (tous les messages) et `erreurs.log` (erreurs seulement)
 
 ## Équipe
 
