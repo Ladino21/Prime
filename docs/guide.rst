@@ -96,6 +96,29 @@ Résultat :
 ``migrer_jour`` et ``migrer_mois`` migrent d'un coup toutes les tâches encore
 à faire d'un jour ou d'un mois.
 
+Faire le bilan
+--------------
+
+Un bilan résume un journal quotidien, mensuel ou futur. Le taux de réussite
+compte seulement les tâches terminées et à faire.
+
+.. code-block:: python
+
+   from prime.bilan import Bilan
+
+   bilan = Bilan(journal.journal_mensuel(2026, 12))
+   print(bilan.formater())
+
+Résultat :
+
+.. code-block:: text
+
+   Bilan 12/2026
+   -------------
+   Taux de réussite : 100 %
+   Tâches migrées : 1
+   Humeur moyenne : 4.0 / 5
+
 Rechercher des entrées
 ----------------------
 

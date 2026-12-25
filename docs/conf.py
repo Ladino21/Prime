@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 project = "prime"
-author = "Ladino, Yassine et Matteo"
+author = "Nidal, Yassine et Matteo"
 copyright = f"2026, {author}"
 language = "fr"
 

@@ -44,6 +44,9 @@ Les outils
 .. automodule:: prime.affichage
    :members:
 
+.. automodule:: prime.bilan
+   :members:
+
 .. automodule:: prime.recherche
    :members:
 
